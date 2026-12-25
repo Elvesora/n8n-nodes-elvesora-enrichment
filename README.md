@@ -1,5 +1,7 @@
 # Elvesora Enrichment for n8n
 
+**Upgrading to 0.2.0.** The API moved to `https://www.elvesora.com` and no longer returns balances. Workflows that read `credits_remaining`, `credits_used` or `credits_limit` no longer get these fields. Read the charge from `credits_consumed_by_request`.
+
 Use the Elvesora Company Enrichment API in n8n workflows. The node accepts a company
 website domain and returns either an enriched company profile or a non-billable business
 result such as `NOT_FOUND`.
@@ -45,18 +47,18 @@ Older n8n versions have not been tested and are not claimed as supported.
 
 ## Credentials
 
-1. Sign in to [Elvesora Enrichment](https://enrichment.elvesora.com).
-2. Open **Integrations**, then **API**.
-3. Generate or copy the active team API token.
+1. Sign in to [Elvesora Enrichment](https://www.elvesora.com).
+2. Open [API keys](https://www.elvesora.com/account/api-keys).
+3. Create an Enrichment key and copy it. The full key is shown only once.
 4. In n8n, create an **Elvesora Enrichment API** credential.
 5. Paste only the token value into **API Token**. Do not add the `Bearer` prefix.
 6. Save the credential. n8n tests it with the non-billable
-   `GET https://enrichment.elvesora.com/api/v1/enrichment/ping` endpoint.
+   `GET https://www.elvesora.com/api/v1/enrichment/ping` endpoint.
 
 The API origin is intentionally fixed to:
 
 ```text
-https://enrichment.elvesora.com/api/v1
+https://www.elvesora.com/api/v1
 ```
 
 The credential cannot redirect requests to a custom host.
@@ -96,7 +98,6 @@ With **Simplify** enabled, the node returns available values from this set:
 - `industry`
 - `employee_count`
 - `hq_country`
-- `credits_remaining`
 
 Fields that are absent from the API response are omitted. A business result still includes its
 status, for example `result_type: NOT_FOUND`, and its API message.
@@ -108,7 +109,7 @@ or the exact API response.
 
 When **Elvesora Enrichment** is connected to an AI Agent as a tool, choose one **Output** mode:
 
-- **Simplified** returns the same maximum-ten-field response documented above.
+- **Simplified** returns the same response documented above.
 - **Raw** returns the complete API response.
 - **Selected Fields** returns only the selected available fields plus `domain`, which is always
   included as the company identifier. Missing selected fields are omitted.
@@ -142,15 +143,10 @@ A successful raw response has this general shape:
 		"domain": "example.com"
 	},
 	"credits": {
-		"limit": 100,
-		"used": 6,
-		"remaining": 94,
-		"consumed_by_request": 1,
+		"consumed_by_request": 15,
 		"period_started_at": "2026-08-01",
 		"period_ends_at": "2026-09-01"
-	},
-	"remaining": 94,
-	"limit": 100
+	}
 }
 ```
 
@@ -173,7 +169,7 @@ Known business result types include:
 - `DISPOSABLE`
 - `INVALID_DOMAIN`
 
-Only `ENRICHED` consumes an enrichment credit. Inspect `credits.consumed_by_request` in raw mode
+Only `ENRICHED` costs 15 credits. Inspect `credits.consumed_by_request` in raw mode
 when billing details matter.
 
 | HTTP status               | Node behavior                                   | Retry guidance                                       |
@@ -215,8 +211,8 @@ together when adapting it to a real workflow.
 
 ## API documentation
 
-- [Elvesora Enrichment OpenAPI document](https://enrichment.elvesora.com/docs/enrichment-openapi.yaml)
-- [Elvesora Enrichment Postman collection](https://enrichment.elvesora.com/docs/elvesora-enrichment.postman_collection.json)
+- [Elvesora Enrichment OpenAPI document](https://www.elvesora.com/docs/enrichment-openapi.yaml)
+- [Elvesora Enrichment Postman collection](https://www.elvesora.com/docs/elvesora-enrichment.postman_collection.json)
 
 ## Development
 
