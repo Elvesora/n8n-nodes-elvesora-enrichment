@@ -12,7 +12,7 @@ import {
 	type JsonObject,
 } from 'n8n-workflow';
 
-const API_BASE_URL = 'https://enrichment.elvesora.com/api/v1';
+const API_BASE_URL = 'https://www.elvesora.com/api/v1';
 const ENRICHMENT_PATH = '/enrichment/company';
 const CREDENTIAL_TYPE = 'elvesoraEnrichmentApi';
 const REQUEST_TIMEOUT_MS = 130_000;

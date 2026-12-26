@@ -108,7 +108,7 @@ nodeAssert.deepStrictEqual(compiledRequestCalls, [
 		credentialType: 'elvesoraEnrichmentApi',
 		options: {
 			method: 'POST',
-			url: 'https://enrichment.elvesora.com/api/v1/enrichment/company',
+			url: 'https://www.elvesora.com/api/v1/enrichment/company',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',

@@ -374,7 +374,7 @@ describe('ElvesoraEnrichment request construction and successful output', () => 
 		expect(httpRequest).toHaveBeenCalledTimes(2);
 		expect(httpRequest).toHaveBeenNthCalledWith(1, 'elvesoraEnrichmentApi', {
 			method: 'POST',
-			url: 'https://enrichment.elvesora.com/api/v1/enrichment/company',
+			url: 'https://www.elvesora.com/api/v1/enrichment/company',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -389,7 +389,7 @@ describe('ElvesoraEnrichment request construction and successful output', () => 
 		});
 		expect(httpRequest).toHaveBeenNthCalledWith(2, 'elvesoraEnrichmentApi', {
 			method: 'POST',
-			url: 'https://enrichment.elvesora.com/api/v1/enrichment/company',
+			url: 'https://www.elvesora.com/api/v1/enrichment/company',
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',
@@ -565,6 +565,32 @@ describe('ElvesoraEnrichment request construction and successful output', () => 
 		httpRequest.mockResolvedValueOnce(response(body));
 
 		await expect(execute(context)).resolves.toEqual([[{ json: body, pairedItem: { item: 0 } }]]);
+	});
+
+	it.each([15, 0])('keeps a request charge of %i without account totals', async (charge) => {
+		const { context, httpRequest } = createContext({
+			tool: true,
+			typeVersion: 2,
+			output: ['selected'],
+			fieldsToInclude: [['credits_consumed_by_request', 'credits_remaining', 'credits_limit']],
+		});
+		httpRequest.mockResolvedValueOnce(
+			response({
+				success: true,
+				result_type: 'ENRICHED',
+				data: { domain: 'canonical.example' },
+				credits: { consumed_by_request: charge },
+			}),
+		);
+		await expect(execute(context)).resolves.toEqual([
+			[
+				{
+					json: { domain: 'canonical.example', credits_consumed_by_request: charge },
+					pairedItem: { item: 0 },
+				},
+			],
+		]);
+		expect(httpRequest).toHaveBeenCalledTimes(1);
 	});
 
 	it('returns only selected available fields plus the canonical domain for a version 2 AI tool', async () => {

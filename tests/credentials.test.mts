@@ -46,7 +46,7 @@ describe('ElvesoraEnrichmentApi credentials', () => {
 
 		expect(credential.test).toEqual({
 			request: {
-				baseURL: 'https://enrichment.elvesora.com/api/v1',
+				baseURL: 'https://www.elvesora.com/api/v1',
 				url: '/enrichment/ping',
 				method: 'GET',
 				headers: {

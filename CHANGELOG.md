@@ -7,6 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-26
+
+### Changed
+
+- API requests go to https://www.elvesora.com.
+- The API no longer returns balances. `credits_limit`, `credits_used` and `credits_remaining` are omitted from the output. Read the charge from `credits_consumed_by_request`.
+
 ## [0.1.4] - 2026-08-12
 
 ### Fixed
